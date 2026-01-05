@@ -1,0 +1,156 @@
+.coin-list {
+  background: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.coin-list-loading,
+.coin-list-error,
+.coin-list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  gap: 1rem;
+  color: var(--text-secondary);
+}
+
+.coin-list-error {
+  color: var(--negative);
+}
+
+.error-icon {
+  font-size: 2rem;
+}
+
+.coin-list-header {
+  display: grid;
+  grid-template-columns: 50px 2fr 1fr 1fr 1fr;
+  padding: 1rem 1.5rem;
+  background: var(--bg-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.coin-list-body {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.coin-row {
+  display: grid;
+  grid-template-columns: 50px 2fr 1fr 1fr 1fr;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.coin-row:hover {
+  background: var(--bg-secondary);
+}
+
+.coin-row.selected {
+  background: var(--primary-light);
+  border-left: 3px solid var(--primary);
+}
+
+.coin-row:last-child {
+  border-bottom: none;
+}
+
+.col-rank {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.col-name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.coin-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.coin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.coin-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.coin-symbol {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.col-price {
+  font-weight: 500;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.col-change {
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.col-change.positive {
+  color: var(--positive);
+}
+
+.col-change.negative {
+  color: var(--negative);
+}
+
+.col-market-cap {
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .coin-list-header,
+  .coin-row {
+    grid-template-columns: 40px 1.5fr 1fr 1fr;
+    padding: 0.75rem 1rem;
+  }
+
+  .col-market-cap {
+    display: none;
+  }
+
+  .coin-logo {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .coin-list-header,
+  .coin-row {
+    grid-template-columns: 30px 1fr 1fr;
+  }
+
+  .col-change {
+    display: none;
+  }
+
+  .coin-name {
+    font-size: 0.875rem;
+  }
+}
